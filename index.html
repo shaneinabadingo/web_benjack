@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benjack Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', Arial, Arial, Arial, arial;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(156, 204, 101, 0.3);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: flex-end;
+            gap: 3rem;
+            padding-right: 2rem;
+        }
+
+        nav a {
+            color: #9ccc65;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #cddc39;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #cddc39;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            padding: 6rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* Home Section */
+        #home {
+            position: relative;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            text-align: left;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .profile-image-container {
+            width: 300px;
+            height: 300px;
+            position: relative;
+            justify-self: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .profile-image-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: 4px solid #9ccc65;
+            box-shadow: 0 10px 40px rgba(156, 204, 101, 0.3);
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ccc65;
+            font-size: 1rem;
+            position: relative;
+            overflow: visible;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Animated Background Squares */
+        .square-bg {
+            position: absolute;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        .square-1 {
+            width: 320px;
+            height: 320px;
+            border: 3px solid #cddc39;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: rotateSquare 8s linear infinite;
+        }
+
+        .square-2 {
+            width: 360px;
+            height: 360px;
+            border: 3px solid #9ccc65;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: rotateSquare 12s linear infinite reverse;
+        }
+
+        .square-3 {
+            width: 280px;
+            height: 280px;
+            border: 3px solid #cddc39;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: rotateSquare 10s linear infinite;
+        }
+
+        @keyframes rotateSquare {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        .image-upload-btn {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #9ccc65;
+            color: #000;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            z-index: 10;
+            font-weight: 600;
+        }
+
+        .image-upload-btn:hover {
+            background: #cddc39;
+            transform: translateX(-50%) translateY(-3px);
+            box-shadow: 0 5px 15px rgba(156, 204, 101, 0.5);
+        }
+
+        #profileImageInput {
+            display: none;
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #cddc39 0%, #9ccc65 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite alternate;
+            line-height: 1.2;
+        }
+
+        .hero-text .name {
+            display: block;
+            font-size: 4.5rem;
+        }
+
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 10px rgba(156, 204, 101, 0.5));
+            }
+            to {
+                filter: drop-shadow(0 0 20px rgba(205, 220, 57, 0.8));
+            }
+        }
+
+        .hero-content h2 {
+            font-size: 2rem;
+            color: #9ccc65;
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease-out 0.3s backwards;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #b0b0b0;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease-out 0.6s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #9ccc65;
+            color: #000;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(156, 204, 101, 0.3);
+            animation: fadeIn 1s ease-out 0.9s backwards;
+        }
+
+        .cta-button:hover {
+            background: #cddc39;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(205, 220, 57, 0.5);
+        }
+        /* Floating particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #9ccc65;
+            border-radius: 50%;
+            animation: floatParticle 15s infinite;
+        }
+
+        @keyframes floatParticle {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* About Section */
+        #about {
+            background: rgba(0, 0, 0, 0.5);
+            animation-delay: 0.2s;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-text h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: #cddc39;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #b0b0b0;
+            margin-bottom: 1.5rem;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .skill-item {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            border: 2px solid #9ccc65;
+            color: #9ccc65;
+            font-weight: 500;
+        }
+
+        .skill-item:hover {
+            background: rgba(156, 204, 101, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(156, 204, 101, 0.3);
+            border-color: #cddc39;
+        }
+
+        .resume-section {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 3px solid #9ccc65;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .resume-section:hover {
+            border-color: #cddc39;
+            background: rgba(156, 204, 101, 0.1);
+        }
+
+        .resume-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #cddc39;
+        }
+
+        .resume-viewer {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .resume-viewer img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            border: 1px solid #9ccc65;
+        }
+
+        .download-btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.8rem 2rem;
+            background: #9ccc65;
+            color: #000;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .download-btn:hover {
+            background: #cddc39;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(156, 204, 101, 0.5);
+        }
+
+        /* Contact Section */
+        #contact {
+            animation-delay: 0.4s;
+        }
+
+        .contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-content h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: #cddc39;
+        }
+
+        .contact-form {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(156, 204, 101, 0.2);
+            border: 1px solid #9ccc65;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #9ccc65;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #9ccc65;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #cddc39;
+            background: rgba(0, 0, 0, 0.7);
+            box-shadow: 0 0 10px rgba(156, 204, 101, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #9ccc65;
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #cddc39;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(156, 204, 101, 0.5);
+        }
+
+        .contact-info {
+            margin-top: 3rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #9ccc65;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1,
+            .hero-text h1,
+            .hero-text .name {
+                font-size: 2.5rem;
+            }
+
+            .hero-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+
+            .profile-image-container {
+                width: 250px;
+                height: 250px;
+            }
+
+            .square-1 {
+                width: 270px;
+                height: 270px;
+            }
+
+            .square-2 {
+                width: 310px;
+                height: 310px;
+            }
+
+            .square-3 {
+                width: 230px;
+                height: 230px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            .skills {
+                grid-template-columns: 1fr;
+            }
+
+            .resume-viewer {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <div class="particles"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>
+                        <span class="name">Benjack Gimarangan</span>
+                    </h1>
+                    <h2>Bachelor of Science in Accounting Information System</h2>
+                    <p>I graduated at Talibon Polytechnic College Batch 2023-2024 as BSAIS student with almost 2 year experience as Accounting Staff at Gaisano Grand Group of Companies</p>
+                    <a href="#about" class="cta-button">Discover Benjack</a>
+                </div>
+                <div class="profile-image-container">
+                    <div class="square-bg square-1"></div>
+                    <div class="square-bg square-2"></div>
+                    <div class="square-bg square-3"></div>
+                    <div class="profile-image-wrapper">
+                        <div class="profile-image" id="profileImage">
+                            <img src="benjack.JPG" alt="Benjack Gimarangan">
+                        </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Me</h2>
+                    <p>To be a part of a dynamic and prestigious company where my potentials and competence are harnessed and developed while exposed to challenges and opportunities where I can make significant contribution for the company's growth and success. Seeking a challenging opportunity where I will be able to utilize my strong organizational skills, educational background, and ability to work well with people, which will allow me to grow personally and professionally</p>
+                    
+                    <div class="skills">
+                        <div class="skill-item">Computer Literacy</div>
+                        <div class="skill-item">Decision Making</div>
+                        <div class="skill-item">Problem Solving</div>
+                        <div class="skill-item">Critical Thinking</div>
+                        <div class="skill-item">Flexibility</div>
+                        <div class="skill-item">Leadership</div>
+                    </div>
+                </div>
+                
+                <div class="resume-section">
+                    <h3>My Resume</h3>
+                    
+                    <div class="resume-viewer">
+                        <img src="resume1.jpg" alt="Resume Page 1">
+                        <img src="resume2.jpg" alt="Resume Page 2">
+                    </div>
+                    
+                    <button class="download-btn" id="downloadBtn">📥 Download Resume</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2>Get In Touch</h2>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-item">📧 benjackgimarangan134@gmail.com</div>
+                    <div class="contact-item">📱 +639927191012</div>
+                    <div class="contact-item">📍 Tabunok Talisay City</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Floating particles
+        function createParticles() {
+            const particles = document.querySelector('.particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particles.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Download resume button functionality
+        document.getElementById('downloadBtn').addEventListener('click', async function() {
+            try {
+                // Download resume page 1
+                const response1 = await fetch('resume1.jpg');
+                const blob1 = await response1.blob();
+                const url1 = window.URL.createObjectURL(blob1);
+                const link1 = document.createElement('a');
+                link1.href = url1;
+                link1.download = 'Benjack_Gimarangan_Resume_Page1.jpg';
+                document.body.appendChild(link1);
+                link1.click();
+                document.body.removeChild(link1);
+                window.URL.revokeObjectURL(url1);
+                
+                // Wait 1 second before downloading page 2
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Download resume page 2
+                const response2 = await fetch('resume2.jpg');
+                const blob2 = await response2.blob();
+                const url2 = window.URL.createObjectURL(blob2);
+                const link2 = document.createElement('a');
+                link2.href = url2;
+                link2.download = 'Benjack_Gimarangan_Resume_Page2.jpg';
+                document.body.appendChild(link2);
+                link2.click();
+                document.body.removeChild(link2);
+                window.URL.revokeObjectURL(url2);
+                
+                alert('Both resume pages downloaded successfully! Check your Downloads folder.');
+            } catch (error) {
+                console.error('Download error:', error);
+                alert('Please make sure resume1.jpg and resume2.jpg are in the same folder as index.html');
+            }
+        });
+
+        // Profile image upload handling
+        const profileImageInput = document.getElementById('profileImageInput');
+        const profileImage = document.getElementById('profileImage');
+
+        profileImageInput.addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                
+                reader.onload = function(event) {
+                    profileImage.innerHTML = `<img src="${event.target.result}" alt="Profile Photo">`;
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Contact form handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            this.reset();
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
